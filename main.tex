@@ -1,0 +1,191 @@
+%MIT License
+
+%Copyright (c) 2026 Wenxuan Shang
+
+%Permission is hereby granted, free of charge, to any person obtaining a copy
+%of this software and associated documentation files (the "Software"), to deal
+%in the Software without restriction, including without limitation the rights
+%to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+%copies of the Software, and to permit persons to whom the Software is
+%furnished to do so, subject to the following conditions:
+
+%The above copyright notice and this permission notice shall be included in all
+%copies or substantial portions of the Software.
+
+%THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+%IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+%FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+%AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+%LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+%OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+%SOFTWARE.
+
+\documentclass[UTF8,notitlepage]{ctexart}
+
+\usepackage{amsmath}
+\usepackage{cases}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs} % 用于更美观的三线表
+\usepackage{url} % for \url in bibliography
+\usepackage[margin=1in]{geometry}
+\geometry{a4paper}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{13pt}
+\lstset{
+    basicstyle=\ttfamily\small,
+    frame=single,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false
+}
+% ===== 图表尺寸参数（可根据需要调整） =====
+% 通过修改 \NKUfigwidth 控制插图在页面中的宽度
+\newcommand{\NKUfigwidth}{0.6\textwidth}
+% 通过修改 \NKUtabscale 控制表格整体缩放比例
+\newcommand{\NKUtabscale}{0.2}
+
+
+\title{\vspace*{-1.2cm}\includegraphics[width=0.95\textwidth,keepaspectratio]{assets/nankai.jpg}\\[1em]{\bfseries\Huge 实验报告}}
+\author{%
+  \Large
+  \begin{minipage}{0.7\textwidth}
+    \centering
+    姓名：\underline{南小开}\\
+    学号：\underline{1234}\\ 
+    专业：\underline{计算机科学与技术}
+  \end{minipage}
+}
+\date{\Large \today}
+
+\begin{document}
+
+\fancyhead[L]{南小开-1234}
+\fancyhead[C]{xx实验}
+\fancyfoot[C]{\thepage}
+
+\maketitle
+\thispagestyle{empty}
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\tableofcontents
+\newpage
+
+\section{摘要}
+
+这里填写实验报告的中文摘要，简要说明实验目的、实验方法以及主要结论。文献\cite{vaswani2017attention}给出了一个典型的参考文献引用示例。
+
+\section{编写技巧示例}
+
+这里展示一些 basic skills of \LaTeX，便于在撰写实验报告时快速参考常用语法。
+
+% 代码块示例
+\begin{lstlisting}
+// C/C++ 示例代码
+for (int i = 0; i < n; ++i) {
+    // write your code here
+}
+\end{lstlisting}
+
+% 打字机体（常用于函数名、命令等）
+\texttt{sort} 函数用于对数组排序。
+
+% 粗体（常用于重点强调的结论或物理量名）
+\textbf{本实验结果表明：测量误差控制在 1\% 以内。}
+
+% 行内公式和行间公式
+在实验报告中，经常需要书写物理公式，例如行内公式 $E = mc^2$，
+或者单独成行的公式：
+\begin{equation}
+    F = ma,
+    \label{eq:newton}
+\end{equation}
+如公式~\eqref{eq:newton} 所示，这是经典的牛顿第二定律。
+
+% 无序列表（列出实验步骤或注意事项）
+常见的实验步骤可以使用列表环境：
+\begin{itemize}
+    \item 打开实验设备并完成预热；
+    \item 按要求调节各个控制参数；
+    \item 记录多组实验数据并计算平均值；
+    \item 分析误差来源并给出改进建议。
+\end{itemize}
+
+% 有序列表（列出结论或问题编号）
+常见的实验结论可以用有序列表：
+\begin{enumerate}
+    \item 实验验证了理论模型在给定条件下的有效性；
+    \item 系统输出随输入呈线性关系，线性相关系数接近 1；
+    \item 主要误差来源于仪器读数和环境噪声。
+\end{enumerate}
+
+
+
+\section{实验内容与结果示例}
+
+本节用于展示模板中插图、表格以及交叉引用的用法，实际写报告时请将本节内容替换为自己的实验记录。
+
+\subsection{插图示例}
+
+如图\ref{fig:example-setup}所示，实验装置示意图保存在 assets/example\_fig.jpg 中。通过修改导言区中命令 \verb+\NKUfigwidth+ 的取值，可以方便地调整插图在页面中的宽度。
+
+\begin{figure}[htbp]
+    \centering
+    % 通过修改 \NKUfigwidth 控制插图宽度
+    \includegraphics[width=\NKUfigwidth]{assets/example_fig.jpg}
+    \caption{示例实验图}
+    \label{fig:example-setup}
+\end{figure}
+
+\subsection{表格示例}
+
+实验测量结果如表\ref{tab:example-result}所示。可以通过调整导言区中命令 \verb+\NKUtabscale+ 的取值整体缩放表格尺寸，以便适应不同版面需求。
+
+\begin{table}[htbp]
+    \centering
+    \caption{示例实验测量结果}
+    \label{tab:example-result}
+    % 通过修改 \NKUtabscale 控制整体表格宽度
+    \resizebox{\NKUtabscale\textwidth}{!}{%%
+        \begin{tabular}{ccc}
+            \toprule
+            序号 & 物理量$A$ & 物理量$B$ \\
+            \midrule
+            1 & 1.00 & 2.50 \\
+            2 & 1.50 & 3.00 \\
+            3 & 2.00 & 3.50 \\
+            \bottomrule
+        \end{tabular}%%
+    }
+\end{table}
+
+在正式报告中，可以在正文中自然地引用上面的图表，例如：“如图\ref{fig:example-setup}所示，实验装置由三部分组成；实验测量结果见表\ref{tab:example-result}。”更多的程序源码和测试结果见附录~\ref{code}。
+
+\clearpage
+\section*{附录 A 参考文献}
+\addcontentsline{toc}{section}{附录 A 参考文献}
+\bibliographystyle{plain}
+\bibliography{./refs}  %bib文件名
+
+\clearpage
+\section*{源码or测试结果}\label{code}
+\addcontentsline{toc}{section}{附录 B 源码}
+
+\begin{lstlisting}[caption={源码展示},label={lst:code-example}]
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    cout<<"hello world!";
+    return 0;
+}
+\end{lstlisting}
+
+\end{document}
